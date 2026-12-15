@@ -11,11 +11,32 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.6;
       margin: 0;
-      padding: 2rem;
+      padding: 2rem 1rem;
     }
     .container {
-      max-width: 800px;
+      max-width: 840px;
       margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+    .lang-btn {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .lang-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
     .content-wrapper {
       background-color: rgba(31, 41, 55, 0.5); /* bg-gray-800/50 */
@@ -24,64 +45,94 @@
       padding: 1.5rem 2rem;
     }
     h1 {
-      font-size: 2.25rem; /* text-3xl */
-      font-weight: 700; /* font-bold */
-      color: #ffffff; /* text-white */
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0;
       margin-bottom: 0.5rem;
     }
     .last-updated {
-      font-size: 0.875rem; /* text-sm */
-      color: #9ca3af; /* gray-400 */
+      font-size: 0.875rem;
+      color: #9ca3af;
       font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .info-box {
+      background-color: rgba(59, 7, 100, 0.3);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 0.75rem;
+      padding: 1rem;
       margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: #d1d5db;
+    }
+    .info-box p {
+      margin: 0 0 0.35rem 0;
+    }
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+    .warning-box {
+      background-color: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      color: #fef08a;
+      margin-bottom: 1.2rem;
     }
     .toc {
-      background-color: rgba(17, 24, 39, 0.5); /* bg-gray-900/50 */
+      background-color: rgba(17, 24, 39, 0.5);
       padding: 1rem;
-      border-radius: 0.75rem; /* rounded-xl */
+      border-radius: 0.75rem;
       margin-bottom: 1.5rem;
-      border: 1px solid #374151; /* border-gray-700 */
+      border: 1px solid #374151;
     }
     .toc-title {
-      font-size: 1.25rem !important; /* text-xl */
+      font-size: 1.25rem !important;
       border-bottom: none !important;
       margin: 0 !important;
       padding: 0 !important;
+      color: #a78bfa;
     }
     .toc-list {
       list-style: none;
-      padding: 0;
+      padding: 0 !important;
       margin-top: 1rem;
+      margin-bottom: 0 !important;
     }
     .toc-list li {
       margin-bottom: 0.5rem;
     }
+    .toc-list li::before {
+      display: none !important;
+    }
     .toc-list a {
-      color: #c4b5fd; /* text-purple-300 */
+      color: #c4b5fd;
       text-decoration: none;
     }
     .toc-list a:hover {
-      color: #f472b6; /* text-pink-400 */
+      color: #f472b6;
       text-decoration: underline;
     }
     h2 {
-      color: #a78bfa; /* purple-400 */
+      color: #a78bfa;
       margin: 2rem 0 1.2rem;
       padding-bottom: 0.5rem;
-      border-bottom: 2px solid #374151; /* gray-700 */
+      border-bottom: 2px solid #374151;
       font-weight: 600;
     }
     h3 {
-      color: #c4b5fd; /* purple-300 */
+      color: #c4b5fd;
       margin: 1.5rem 0 0.8rem;
       font-weight: 500;
     }
     p, ul {
       margin-bottom: 1.2rem;
-      color: #d1d5db; /* gray-300 */
+      color: #d1d5db;
     }
     ul {
-      padding-left: 1.8rem;
+      padding-inline-start: 1.8rem;
       list-style: none;
     }
     li {
@@ -90,143 +141,391 @@
     }
     ul li::before {
       content: '•';
-      color: #f472b6; /* pink-400 */
+      color: #f472b6;
       font-weight: bold;
       display: inline-block;
       width: 1em;
-      margin-left: -1em;
+      margin-inline-start: -1em;
+    }
+    a {
+      color: #c4b5fd;
+    }
+    a:hover {
+      color: #f472b6;
+    }
+    code {
+      background-color: rgba(17, 24, 39, 0.7);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.9em;
+      color: #f9a8d4;
     }
     strong {
       color: #ffffff;
+    }
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="content-wrapper">
+    <div class="top-bar">
+      <button id="langToggleBtn" class="lang-btn" type="button">العربية</button>
+    </div>
+
+    <!-- ARABIC SECTION -->
+    <div id="content-ar" class="content-wrapper hidden" dir="rtl">
+      <h1>شروط الخدمة</h1>
+      <p class="last-updated">آخر تحديث: 15 ديسمبر 2026</p>
+
+      <div class="info-box">
+        <p><strong>الجهة المشغّلة:</strong> OmniGo مشروع رقمي مستقل يُدار عن بُعد بواسطة مطور مستقل (<strong>مؤيد أحمد / Moayed Ahmed</strong>) من جمهورية مصر العربية، ولا يمثل شركة أو مؤسسة مسجلة قانونياً في الوقت الحالي، ولا يمتلك مقراً تجارياً مستقلاً.</p>
+        <p><strong>التواصل الرسمي والشكاوى القانونية:</strong> <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a></p>
+      </div>
+
+      <div class="toc">
+        <h2 class="toc-title">جدول المحتويات</h2>
+        <ul class="toc-list">
+          <li><a href="#ar-acceptance">1. قبول الشروط</a></li>
+          <li><a href="#ar-accounts">2. حسابات المستخدمين</a></li>
+          <li><a href="#ar-services">3. خدماتنا ومسؤوليات الأطراف</a></li>
+          <li><a href="#ar-payments">4. المدفوعات والضمان والنزاعات</a></li>
+          <li><a href="#ar-user-conduct">5. سلوك المستخدم ومكافحة الاحتيال</a></li>
+          <li><a href="#ar-store-owners">6. مسؤوليات أصحاب المتاجر</a></li>
+          <li><a href="#ar-delivery-drivers">6.1 طبيعة العلاقة مع سائقي التوصيل ومسؤولية المتاجر</a></li>
+          <li><a href="#ar-platform-commission">6.2 عمولة المنصة ورسوم الخدمات</a></li>
+          <li><a href="#ar-termination">7. إنهاء الخدمة وإيقاف الحسابات</a></li>
+          <li><a href="#ar-disclaimers">8. إخلاء المسؤولية</a></li>
+          <li><a href="#ar-limitation">9. حدود المسؤولية</a></li>
+          <li><a href="#ar-changes">10. التغييرات على الشروط</a></li>
+          <li><a href="#ar-intellectual-property">11. الملكية الفكرية ومحتوى المستخدمين</a></li>
+          <li><a href="#ar-governing-law">12. القانون الحاكم وحل النزاعات</a></li>
+          <li><a href="#ar-general-provisions">13. أحكام عامة</a></li>
+          <li><a href="#ar-pi-network-relation">14. العلاقة مع شبكة Pi</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 id="ar-acceptance">1. قبول الشروط</h2>
+        <p>من خلال الوصول إلى تطبيق OmniGo ("الخدمة" أو "المنصة") أو استخدامه، فإنك توافق على الالتزام بشروط الخدمة هذه ("الشروط"). إذا كنت لا توافق على جميع هذه الشروط، فلا تستخدم الخدمة. تنطبق هذه الشروط على جميع المستخدمين حول العالم، بمن فيهم العملاء وأصحاب المتاجر ومندوبو التوصيل. باستخدامك للخدمة، فإنك تقر بأنك بلغت سن الأهلية القانونية اللازمة لإبرام هذا الاتفاق في بلدك.</p>
+
+        <h2 id="ar-accounts">2. حسابات المستخدمين</h2>
+        <p>لاستخدام الميزات الكاملة للخدمة، يجب تسجيل الدخول باستخدام حسابك في شبكة Pi عبر Pi SDK.</p>
+        <ul>
+          <li><strong>المصادقة عبر Pi:</strong> يتيح لك تسجيل الدخول عبر Pi Network إجراء المدفوعات وتلقي المبالغ المستردة أو المستحقات عبر عملة Pi. أنت وحدك المسؤول عن أمان حسابك في Pi.</li>
+          <li><strong>التزامات الحساب:</strong> تلتزم بتقديم معلومات دقيقة ومحدّثة، والحفاظ على سرية بيانات جلستك، وإخطارنا فوراً عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> عند الاشتباه في أي استخدام غير مصرح به لحسابك.</li>
+        </ul>
+
+        <h2 id="ar-services">3. خدماتنا ومسؤوليات الأطراف</h2>
+        <p>توفر OmniGo منصة تقنية تربط العملاء بالمتاجر المستقلة ومندوبي التوصيل لإدارة الطلبات والمدفوعات. تنشأ العلاقة التعاقدية لبيع المنتجات وتوصيلها مباشرةً بين العميل والمتجر، وتتوزع المسؤوليات الأساسية كما يلي:</p>
+        <ul>
+          <li><strong>OmniGo (مشغّل المنصة):</strong> تشغيل البنية التقنية للتطبيق، وإدارة نظام الطلبات والإشعارات والدردشة، وتنفيذ تدفقات الدفع والضمان والصرف وفق آليات المنصة المعلنة، والتعامل مع البلاغات التقنية وإساءة الاستخدام.</li>
+          <li><strong>المتجر:</strong> مسؤولية جودة المنتجات وسلامتها وقانونيتها، ودقة الأسعار والأوصاف والصور، وتوافر المخزون، والالتزام بالتراخيص المحلية، وتنفيذ الطلبات المقبولة أو إلغائها مع رد المبلغ قبل التسليم عند تعذر التنفيذ.</li>
+          <li><strong>العميل:</strong> مسؤولية صحة بيانات التوصيل والتواصل، وإتمام الدفع، والتحقق من تقييمات المتاجر ومراجعات العملاء، وتقديم أدلة صادقة عند فتح أي نزاع.</li>
+          <li><strong>مندوب التوصيل:</strong> استلام الطلب من المتجر وتسليمه للعميل والمحافظة عليه وتحديث حالة التوصيل والموقع المباشر أثناء الرحلة وفق تعليمات المتجر المعني والوظائف التقنية للتطبيق.</li>
+        </ul>
+        <p class="warning-box">
+          <strong>تنبيه مهم للعملاء:</strong> في المرحلة الحالية من المشروع، لا تخضع المتاجر لتسجيل تجاري رسمي إلزامي عبر المنصة. لذا يُنصح العملاء بشدة بمراجعة <strong>تقييمات المتجر وتعليقات المشترين السابقين</strong> بعناية قبل إتمام أي طلب.
+        </p>
+
+        <h2 id="ar-payments">4. المدفوعات والضمان والنزاعات</h2>
+        <p>تُعالج جميع المدفوعات عبر شبكة Pi من خلال Pi SDK. لا تجمع OmniGo مفاتيح محفظتك الخاصة أو عباراتك السرية، وإنما تعالج معرّفات المعاملات والمبالغ وحالاتها لتنفيذ الطلبات.</p>
+
+        <h3>4.1 آلية الضمان في محفظة التطبيق (Escrow)</h3>
+        <ul>
+          <li><strong>السيطرة الفعلية على الأموال:</strong> عند إتمام الدفع من المستخدم إلى التطبيق (U2A)، تُحتجز الأموال مؤقتاً في <strong>محفظة التطبيق (App Wallet)</strong> التي تديرها OmniGo تقنياً عبر واجهة Pi Platform API وPi Horizon، وليس عبر حساب بنكي مستقل أو عقد ذكي خارجي.</li>
+          <li><strong>الإفراج التلقائي بعد التوصيل:</strong> تُجدول مستحقات المتجر (بعد خصم عمولة المنصة البالغة افتراضياً <strong>7% للمطاعم والكافيهات</strong> و<strong>5% لباقي المتاجر</strong>، وتُخصم <strong>فقط من قيمة الطلب دون رسوم التوصيل</strong>) للصرف التلقائي بعد مرور <strong>48 ساعة</strong> من تحديد حالة الطلب كـ "تم التوصيل" (<code>delivered</code>).</li>
+          <li><strong>تأكيد الاستلام المبكر:</strong> إذا لم يؤكد العميل الاستلام يدوياً خلال 48 ساعة ولم يفتح نزاعاً، تُصرف المستحقات تلقائياً للمتجر. كما يمكن للعميل تأكيد الاستلام فورياً لإطلاق المستحقات مباشرة.</li>
+          <li><strong>الإلغاء والاسترداد قبل التوصيل:</strong> إذا تعذر تنفيذ الطلب (مثل نفاد الكمية أو اتفاق العميل والمتجر على الإلغاء)، يمكن لمالك المتجر إلغاء الطلب قبل التوصيل من قسم الطلبات، مما يُطلق عملية استرداد تلقائية للمبلغ إلى العميل.</li>
+          <li><strong>حالات التعطل أو الإغلاق:</strong> في حال توقف المنصة أو تعطل خدمات Pi Network مؤقتاً، تبذل OmniGo قصارى جهدها لتسوية المبالغ المحتجزة وإرجاعها أو صرفها لأصحابها وفق سجلات المعاملات المتاحة وبقدر ما تسمح به شبكة Pi.</li>
+        </ul>
+
+        <h3>4.2 عمليات الدفع من التطبيق إلى المستخدم (A2U)</h3>
+        <p>تُستخدم معاملات A2U في حالتين منفصلتين: (1) صرف مستحقات المتجر بعد التوصيل، و(2) إرجاع المبالغ المستردة للعملاء عند الإلغاء أو قبول النزاع. وتُدار حالات هذه المعاملات كالتالي:</p>
+        <ul>
+          <li><strong>المعاملة المعلقة (Pending / Processing):</strong> معاملة قيد الإنشاء أو بانتظار التأكيد على شبكة Pi Horizon؛ لا يُسمح بتكرارها لنفس الطلب أثناء معالجتها.</li>
+          <li><strong>المعاملة الفاشلة (Failed):</strong> إذا تعذر صرف مستحقات المتجر تقنياً، يظهر تنبيه لمالك المتجر في تبويب <strong>المدفوعات (Payouts)</strong> بلوحة تحكم المتجر لإعادة محاولة صرف مستحقاته (<code>retryFailedPayout</code>).</li>
+          <li><strong>نجاح المعاملة تقنياً مع تأخر التحديث:</strong> إذا أُرسلت المعاملة على البلوكتشين (<code>txid</code>) قبل تحديث حالة التطبيق، تقوم آلية التحقق والـ Webhook بمطابقة المعرف وإكمال الحالة دون إرسال دفعة مكررة.</li>
+          <li><strong>تعذر الرد التلقائي للعميل:</strong> إذا تعذر إتمام الاسترداد التلقائي (مثلاً لعدم ارتباط معرّف Pi صالح)، يُسجل سبب الفشل للمتابعة والمعالجة اليدوية عبر التواصل مع الدعم أو البريد الرسمي.</li>
+        </ul>
+
+        <h3>4.3 النزاعات ومهلة الـ 48 ساعة</h3>
+        <ul>
+          <li><strong>بدء المهلة:</strong> تبدأ مهلة الـ 48 ساعة من لحظة تسجيل حالة الطلب كـ "تم التوصيل" (<code>delivered</code>) وقبل صرف المستحقات للمتجر.</li>
+          <li><strong>تجميد المستحقات:</strong> عند فتح نزاع وإرفاق الوصف والأدلة، يُلغى الصرف المجدول تلقائياً وتبقى الأموال محتجزة في محفظة التطبيق لحين البت في البلاغ.</li>
+          <li><strong>صلاحية القرار النهائي في المرحلة الحالية:</strong> نظراً لعدم وجود فريق دعم متفرغ أو مقر فعلي أو نظام تحكيم آلي في المرحلة الحالية، فإن القرار النهائي داخل التطبيق في النزاع يعود إلى <strong>مالك المتجر</strong> (إما بقبول البلاغ وإعادة المبلغ للعميل، أو برفض البلاغ مع إلزامه بكتابة سبب واضح لا يقل عن 15 حرفاً).</li>
+          <li><strong>حقوق المستهلك والشكاوى:</strong> لا تلغي مهلة الـ 48 ساعة أي حقوق إلزامية يمنحها القانون المحلي للمستهلك في بلده، خاصة في حالات المنتجات غير المستلمة أو التالفة أو المخالفة. وفي حال الاشتباه بالاحتيال أو تعنت المتجر، يمكن للطرفين رفع شكوى موثقة عبر تذاكر الدعم أو عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> للمراجعة الإشرافية من مشغّل المنصة.</li>
+        </ul>
+
+        <h2 id="ar-user-conduct">5. سلوك المستخدم ومكافحة الاحتيال</h2>
+        <p>توافق على عدم استخدام الخدمة من أجل:</p>
+        <ul>
+          <li>انتهاك أي قوانين أو لوائح معمول بها أو عرض منتجات محظورة قانونياً.</li>
+          <li>التلاعب بالتقييمات أو نشر مراجعات وهمية أو معلومات كاذبة أو مضللة.</li>
+          <li>الانخراط في أي أنشطة احتيالية أو تقديم أدلة مزورة في النزاعات أو التلاعب بأسعار الطلبات.</li>
+          <li>انتحال شخصية أي فرد أو متجر أو التعدي على أمان الخدمة أو استخراج بياناتها آلياً.</li>
+        </ul>
+
+        <h2 id="ar-store-owners">6. مسؤوليات أصحاب المتاجر</h2>
+        <ul>
+          <li><strong>الامتثال القانوني والتراخيص:</strong> الالتزام بجميع القوانين المحلية الخاصة بنشاطك التجاري وسلامة الغذاء وحماية المستهلك والضرائب.</li>
+          <li><strong>دقة القوائم والمخزون:</strong> تقديم أوصاف وأسعار وصور حقيقية للمنتجات وتحديث حالة التوفر والمخزون.</li>
+          <li><strong>تنفيذ الطلبات والاسترداد:</strong> الالتزام بإتمام الطلبات المقبولة أو إلغائها مع رد المبلغ كاملاً للعميل قبل التسليم عند تعذر التنفيذ.</li>
+          <li><strong>العمولة والضمان:</strong> الموافقة على احتجاز الأموال في محفظة التطبيق حتى انتهاء فترة الضمان (48 ساعة بعد التوصيل دون نزاع نشط) وخصم عمولة المنصة (7% للمطاعم والكافيهات، و5% لباقي المتاجر) من قيمة الطلب فقط دون رسوم التوصيل.</li>
+          <li><strong>تسعير التوصيل لكل كيلومتر:</strong> يحدد كل متجر سعر التوصيل لكل كيلومتر (Pi) الخاص به من تبويب السائقين (وإدخال <code>0</code> يجعل التوصيل مجانياً). وإذا لم يحدد المتجر سعراً خاصاً، يُطبق السعر العام الافتراضي لمنصة OmniGo تلقائياً.</li>
+        </ul>
+
+        <h3 id="ar-delivery-drivers">6.1 طبيعة العلاقة مع سائقي التوصيل ومسؤولية المتاجر</h3>
+        <p>تعمل OmniGo كمنصة تقنية وسيطة فقط، بينما يتقدم السائقون بطلبات العمل مباشرةً إلى المتاجر التي تفعّل خيار استقطاب السائقين، ويتولى المتجر وحده قبولهم أو إدارتهم أو تعطيلهم أو فصلهم داخل النظام:</p>
+        <ul>
+          <li><strong>استقلالية العلاقة:</strong> يعمل سائقو التوصيل الذين يقدمون خدمات التوصيل للطلبات لحساب المتجر المعني أو بتكليف مباشر منه، ولا يُعدّون موظفين أو وكلاء أو ممثلين تابعين لمنصة OmniGo لمجرد استخدامهم للتطبيق.</li>
+          <li><strong>الاختيار والتوظيف والأهلية:</strong> تقع على عاتق المتجر المسؤولية الكاملة عن اختيار سائقي التوصيل وتوظيفهم أو التعاقد معهم، سواء بصورة مباشرة أو من خلال طرف ثالث، كلياً أو جزئياً، وكذلك التحقق من أهليتهم واستيفائهم المتطلبات القانونية اللازمة لممارسة أعمال التوصيل.</li>
+          <li><strong>الإدارة والأجور والفصل:</strong> يتحمل المتجر مسؤولية إدارة سائقيه والإشراف عليهم ومتابعة أدائهم وتحديد أجورهم وشروط عملهم وتدريبهم، واتخاذ قرارات تعيينهم أو قبول طلباتهم أو إيقافهم أو فصلهم أو إنهاء التعاقد معهم، وذلك وفقاً للقوانين المعمول بها.</li>
+          <li><strong>المسؤولية القانونية عن السائقين:</strong> يتحمل المتجر المسؤوليات والالتزامات القانونية المتعلقة بعلاقته بسائقيه، بما في ذلك ما ينشأ عن أفعالهم أو إهمالهم أثناء تنفيذ عمليات التوصيل، بالقدر الذي يقرره القانون.</li>
+          <li><strong>دور OmniGo التقني فقط:</strong> لا تقوم OmniGo بتوظيف سائقي التوصيل أو توزيعهم على المتاجر أو فصلهم أو تحديد أجورهم أو إدارة علاقات عملهم نيابة عن المتاجر. ويقتصر دور المنصة على توفير الأدوات والوظائف التقنية التي تتيح للمتاجر استقبال طلبات السائقين وتنظيم طلبات التوصيل ومتابعة حالتها والتواصل بشأنها.</li>
+          <li><strong>عدم الإخلال بالحقوق الإلزامية:</strong> لا يخل ما سبق بأي مسؤولية قانونية تقع على OmniGo نتيجة أفعالها أو إهمالها أو إخلالها بالتزاماتها القانونية أو التعاقدية في تشغيل المنصة وحماية البيانات، ولا ينتقص من الحقوق القانونية المقررة للعملاء أو سائقي التوصيل أو أي طرف آخر.</li>
+        </ul>
+
+        <h3 id="ar-platform-commission">6.2 عمولة المنصة ورسوم الخدمات</h3>
+        <ul>
+          <li><strong>نسبة العمولة ونطاقها:</strong> تستحق منصة OmniGo عمولة بنسبة <strong>7% للمطاعم والكافيهات</strong> و<strong>5% لباقي المتاجر</strong> من قيمة المنتجات المباعة عبر المنصة، وتُحسب العمولة على قيمة الطلب/المنتجات فقط، دون رسوم التوصيل.</li>
+          <li><strong>الخصم والتسوية من محفظة التطبيق:</strong> يوافق المتجر على خصم عمولة المنصة مباشرةً من عملة Pi المحتجزة داخل <strong>محفظة التطبيق (App Wallet)</strong> قبل تحويل صافي أرباح المتجر عبر عملية الدفع من التطبيق إلى المستخدم (<strong>A2U</strong>)، وفقاً لآلية الضمان والتسوية المعتمدة في التطبيق.</li>
+          <li><strong>الشفافية وسجل المعاملات:</strong> تُعرض تفاصيل قيمة الطلب والعمولة والمبلغ الصافي المستحق للمتجر في لوحة التحكم أو سجل المعاملات والمدفوعات.</li>
+          <li><strong>الرسوم الخارجية:</strong> لا تشمل عمولة المنصة رسوم خدمات الدفع أو رسوم شبكة البلوكتشين أو أي رسوم أخرى قد تفرضها جهات خارجية، إن وجدت، ويجب توضيحها للمتجر قبل تطبيقها.</li>
+          <li><strong>تعديل النسبة مستقبلاً:</strong> تحتفظ OmniGo بحق تعديل نسبة العمولة مستقبلاً بعد إخطار المتاجر مسبقاً، ولا تسري النسبة الجديدة بأثر رجعي على الطلبات السابقة.</li>
+        </ul>
+
+        <h2 id="ar-termination">7. إنهاء الخدمة وإيقاف الحسابات</h2>
+        <p>يمكنك التوقف عن استخدام الخدمة في أي وقت وطلب حذف حسابك عبر البريد الرسمي. يحق لـ OmniGo تعليق أو إنهاء حساب أي مستخدم أو متجر فوراً عند ثبوت الاحتيال، أو التلاعب بالتقييمات، أو تكرار البلاغات الموثقة، أو مخالفة هذه الشروط. ويمكن لأي متضرر تقديم طلب استئناف ومراجعة لقرار الإيقاف عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> خلال 14 يوماً من الإشعار.</p>
+
+        <h2 id="ar-disclaimers">8. إخلاء المسؤولية</h2>
+        <p>تُقدَّم الخدمة "كما هي" و"حسب توفرها". لا تقدم OmniGo ضمانات بأن تكون الخدمة خالية من الانقطاع أو الأخطاء التقنية، ولا تضمن جودة أو سلامة المنتجات المعروضة من المتاجر المستقلة، مع التزامها ببذل العناية المعقولة لمعالجة الأعطال التقنية التي تقع ضمن سيطرتها.</p>
+
+        <h2 id="ar-limitation">9. حدود المسؤولية</h2>
+        <p>إلى أقصى حد يسمح به القانون المعمول به، لا تتحمل OmniGo أو مشغّلها المسؤولية عن الأضرار غير المباشرة أو التبعية الناتجة عن استخدام الخدمة أو تصرفات الأطراف الثالثة (بما في ذلك المتاجر أو شبكة Pi). وبما أن العملاء قد لا يدفعون رسوماً مباشرة للمنصة، فإن الحد الأقصى للمسؤولية الإجمالية لـ OmniGo تجاهك عن أي مطالبة مرتبطة بالمنصة يقتصر على <strong>القيمة الأكبر بين: إجمالي عمولات المنصة المتعلقة بمعاملاتك خلال الاثني عشر (12) شهراً السابقة للمطالبة، أو مبلغ 10 عملات Pi</strong>.</p>
+        <p><strong>استثناءات إلزامية:</strong> لا يُفسر أي نص في هذه الشروط على أنه يعفي OmniGo من المسؤولية عن الاحتيال، أو الإهمال الجسيم، أو سوء السلوك المتعمد، أو أي مسؤولية أو حقوق مستهلك إلزامية لا يجوز استبعادها أو تقييدها بموجب القانون المعمول به.</p>
+
+        <h2 id="ar-changes">10. التغييرات على الشروط</h2>
+        <p>قد نقوم بتحديث هذه الشروط من وقت لآخر بنشر النسخة المحدّثة هنا وتعديل تاريخ "آخر تحديث". استمرارك في استخدام الخدمة بعد سريان التعديلات يُعد موافقة عليها.</p>
+
+        <h2 id="ar-intellectual-property">11. الملكية الفكرية ومحتوى المستخدمين</h2>
+        <ul>
+          <li><strong>ملكية OmniGo:</strong> اسم OmniGo وشعاره وتصميمه وبرمجياته هي ملكية حصرية لمشغّل المشروع.</li>
+          <li><strong>ملكية المتاجر والعملاء:</strong> يحتفظ أصحاب المتاجر بملكية صور منتجاتهم وعلاماتهم، كما يحتفظ العملاء بملكية تقييماتهم وصورهم المرفوعة.</li>
+          <li><strong>نطاق الترخيص الممنوح للمنصة:</strong> بنشر أي محتوى على المنصة، فإنك تمنح OmniGo ترخيصاً <strong>غير حصري، ومجاني، وعالمي، وقابل للترخيص من الباطن لمزودي الاستضافة بالقدر اللازم للتشغيل التقني فقط</strong>، وذلك لغرض عرض المحتوى وتشغيل الخدمة وتحسينها والترويج لها. وينتهي هذا الترخيص عند حذف المحتوى أو الحساب، باستثناء ما يلزم قانوناً أو تقنياً للاحتفاظ بسجلات المعاملات والنسخ الاحتياطية المؤقتة.</li>
+        </ul>
+
+        <h2 id="ar-governing-law">12. القانون الحاكم وحل النزاعات</h2>
+        <p>تخضع شروط الخدمة هذه، من حيث المبدأ، لقوانين <strong>جمهورية مصر العربية</strong>، باعتبارها الدولة التي تتم منها إدارة المشروع وتشغيله، مع مراعاة القواعد القانونية واجبة التطبيق وحقوق المستهلك الإلزامية التي لا يجوز استبعادها بموجب القوانين المعمول بها في بلد المستخدم. وفي حال نشوء أي نزاع، يُسعى أولاً لحله ودياً عبر التواصل مع البريد الرسمي <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>، وإذا تعذر ذلك تختص المحاكم المختصة وفقاً للقواعد القانونية الواجبة التطبيق.</p>
+
+        <h2 id="ar-general-provisions">13. أحكام عامة</h2>
+        <ul>
+          <li>إذا تبين أن أي بند غير قابل للتنفيذ قانونياً، تظل بقية البنود سارية المفعول بالكامل.</li>
+          <li>عدم إنفاذ أي حق في وقت معين لا يُعد تنازلاً عن ذلك الحق مستقبلاً.</li>
+        </ul>
+
+        <h2 id="ar-pi-network-relation">14. العلاقة مع شبكة Pi</h2>
+        <p>OmniGo تطبيق مستقل مبني على منظومة Pi Network، ولا يدار من قِبل Pi Core Team ولا يمثل شراكة رسمية معه. يخضع استخدامك لميزات Pi أيضاً لشروط وسياسات Pi Network، ولا تتحمل OmniGo مسؤولية أعطال الشبكة أو محفظة Pi نفسها.</p>
+      </div>
+    </div>
+
+    <!-- ENGLISH SECTION -->
+    <div id="content-en" class="content-wrapper" dir="ltr">
       <h1>Terms of Service</h1>
-      <p class="last-updated">Last updated: January 18, 2026</p>
+      <p class="last-updated">Last updated: December 15, 2026</p>
+
+      <div class="info-box">
+        <p><strong>Operator Identity:</strong> OmniGo is an independent digital project developed and operated remotely by an independent developer (<strong>Moayed Ahmed</strong>) from the Arab Republic of Egypt. It is not currently a legally registered company or corporate entity and has no separate physical commercial headquarters.</p>
+        <p><strong>Official Legal &amp; Support Contact:</strong> <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a></p>
+      </div>
 
       <div class="toc">
         <h2 class="toc-title">Table of Contents</h2>
         <ul class="toc-list">
-          <li><a href="#acceptance">1. Acceptance of Terms</a></li>
-          <li><a href="#accounts">2. User Accounts</a></li>
-          <li><a href="#services">3. Our Services</a></li>
-          <li><a href="#payments">4. Payments and Transactions</a></li>
-          <li><a href="#user-conduct">5. User Conduct</a></li>
-          <li><a href="#store-owners">6. Store Owner Responsibilities</a></li>
-          <li><a href="#termination">7. Termination</a></li>
-          <li><a href="#disclaimers">8. Disclaimers</a></li>
-          <li><a href="#limitation">9. Limitation of Liability</a></li>
-          <li><a href="#changes">10. Changes to Terms</a></li>
-          <li><a href="#intellectual-property">11. Intellectual Property</a></li>
-          <li><a href="#governing-law">12. Governing Law & Dispute Resolution</a></li>
-          <li><a href="#general-provisions">13. General Provisions</a></li>
-          <li><a href="#pi-network-relation">14. Relationship with Pi Network</a></li>
+          <li><a href="#en-acceptance">1. Acceptance of Terms</a></li>
+          <li><a href="#en-accounts">2. User Accounts</a></li>
+          <li><a href="#en-services">3. Our Services &amp; Party Responsibilities</a></li>
+          <li><a href="#en-payments">4. Payments, Escrow &amp; Disputes</a></li>
+          <li><a href="#en-user-conduct">5. User Conduct &amp; Anti-Fraud</a></li>
+          <li><a href="#en-store-owners">6. Store Owner Responsibilities</a></li>
+          <li><a href="#en-delivery-drivers">6.1 Delivery Drivers &amp; Store Responsibility</a></li>
+          <li><a href="#en-platform-commission">6.2 Platform Commission &amp; Service Fees</a></li>
+          <li><a href="#en-termination">7. Termination &amp; Account Suspension</a></li>
+          <li><a href="#en-disclaimers">8. Disclaimers</a></li>
+          <li><a href="#en-limitation">9. Limitation of Liability</a></li>
+          <li><a href="#en-changes">10. Changes to Terms</a></li>
+          <li><a href="#en-intellectual-property">11. Intellectual Property &amp; User Content</a></li>
+          <li><a href="#en-governing-law">12. Governing Law &amp; Dispute Resolution</a></li>
+          <li><a href="#en-general-provisions">13. General Provisions</a></li>
+          <li><a href="#en-pi-network-relation">14. Relationship with Pi Network</a></li>
         </ul>
       </div>
 
-      <div class="space-y-4">
-        <h2 id="acceptance">1. Acceptance of Terms</h2>
-        <p>By accessing or using the OmniGo application ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all of these Terms, do not use the Service. These Terms apply to all users, including customers and store owners. These terms may also be subject to additional terms and conditions specific to your region. By using the Service, you confirm that you are legally eligible to be bound by these Terms.</p>
+      <div>
+        <h2 id="en-acceptance">1. Acceptance of Terms</h2>
+        <p>By accessing or using the OmniGo application ("Service" or "Platform"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all of these Terms, do not use the Service. These Terms apply to all users worldwide, including customers, store owners, and delivery drivers. By using the Service, you confirm that you have reached the age of legal capacity required to enter into this agreement in your jurisdiction.</p>
 
-        <h2 id="accounts">2. User Accounts</h2>
-        <p>To use the full features of our Service, you must create an account. We offer two types of access:</p>
+        <h2 id="en-accounts">2. User Accounts</h2>
+        <p>To use the full features of the Service, you must sign in using your Pi Network account via the Pi SDK.</p>
         <ul>
-          <li><strong>Pi Account Login:</strong> By logging in with your Pi Network account, you can make payments using Pi coins. You are responsible for maintaining the security of your Pi account.</li>
-        </ul>
-        <p>You are responsible for all activities that occur under your account. You are responsible for:</p>
-        <ul>
-          <li>The accuracy and timeliness of the information you provide.</li>
-          <li>Maintaining the confidentiality of your account information.</li>
-          <li>Notifying us immediately of any unauthorized use of your account.</li>
-          <li>You are fully responsible for any activity that occurs under your account.</li>
+          <li><strong>Pi Authentication:</strong> Signing in with Pi Network enables you to make payments and receive refunds or payouts in Pi. You are solely responsible for maintaining the security of your Pi account.</li>
+          <li><strong>Account Obligations:</strong> You agree to provide accurate and up-to-date information, maintain the confidentiality of your session credentials, and notify us immediately at <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> of any suspected unauthorized use.</li>
         </ul>
 
-        <h2 id="services">3. Our Services</h2>
-        <p>OmniGo provides a platform that connects users with local stores ("Stores") to order products and services. You expressly understand and agree that:</p>
+        <h2 id="en-services">3. Our Services &amp; Party Responsibilities</h2>
+        <p>OmniGo provides a technical platform connecting customers with independent stores and delivery drivers to manage orders and payments. The contractual relationship for the sale and delivery of products is formed directly between the customer and the store, with core responsibilities allocated as follows:</p>
         <ul>
-          <li>OmniGo acts as a technical intermediary between you and independent stores. We do not own, operate, or control the quality, safety, or legality of any products offered, or the accuracy of store listings.</li>
-          <li>Any contractual relationship regarding the sale or delivery of products is established directly between you and the store only. We are not a party to those transactions.</li>
-          <li>We do not verify the identity of all users or the accuracy of their information. We rely on the accuracy of the information provided by users and store owners.</li>
+          <li><strong>OmniGo (Platform Operator):</strong> Operating the technical infrastructure, managing the order, notification, and chat systems, executing payment, escrow, and payout workflows as described herein, and handling technical or abuse reports.</li>
+          <li><strong>Store:</strong> Product quality, safety, and legality; accuracy of prices, descriptions, and images; inventory availability; compliance with local licenses; and fulfilling accepted orders or cancelling and refunding before delivery if unable to fulfill.</li>
+          <li><strong>Customer:</strong> Accuracy of delivery and contact details, payment authorization, reviewing store ratings and buyer reviews, and providing truthful evidence when opening a dispute.</li>
+          <li><strong>Delivery Driver:</strong> Picking up and delivering orders safely, updating delivery status, and sharing live location during active delivery in accordance with the respective store's instructions and the app's technical features.</li>
+        </ul>
+        <p class="warning-box">
+          <strong>Important Notice for Customers:</strong> At the current stage of the project, stores are not required to undergo formal commercial registration through the platform. Customers are strongly advised to review <strong>store ratings and past buyer reviews</strong> carefully before placing an order.
+        </p>
+
+        <h2 id="en-payments">4. Payments, Escrow &amp; Disputes</h2>
+        <p>All payments are processed on the Pi Network via the Pi SDK. OmniGo never collects or stores your private wallet keys or secret phrases; we only process transaction identifiers, amounts, and statuses to fulfill orders.</p>
+
+        <h3>4.1 App Wallet Escrow Mechanism</h3>
+        <ul>
+          <li><strong>Control of Funds:</strong> Upon User-to-App (U2A) payment completion, funds are temporarily held in OmniGo's <strong>App Wallet</strong> managed technically via the Pi Platform API and Pi Horizon, rather than a third-party bank or external smart contract.</li>
+          <li><strong>48-Hour Auto-Release:</strong> Store payouts (net of the platform commission, currently <strong>7% for restaurants &amp; cafés</strong> and <strong>5% for all other stores</strong> by default, deducted <strong>strictly from the order amount excluding delivery fees</strong>) are scheduled for automatic release <strong>48 hours</strong> after an order is marked <code>delivered</code>.</li>
+          <li><strong>Early Confirmation:</strong> If the customer does not manually confirm receipt within 48 hours and no dispute is opened, funds release automatically to the store. Customers may also confirm receipt earlier to release funds immediately.</li>
+          <li><strong>Pre-Delivery Cancellation &amp; Refund:</strong> If an order cannot be fulfilled (e.g., out of stock or mutual cancellation), the store owner can cancel and refund the order prior to delivery from the Orders tab, triggering an automatic A2U refund to the customer.</li>
+          <li><strong>Service Interruption or Shutdown:</strong> In the event of platform shutdown or Pi Network service disruption, OmniGo will make reasonable efforts to settle or refund held balances according to available transaction records and Pi Network capabilities.</li>
         </ul>
 
-        <h2 id="payments">4. Payments and Transactions</h2>
-        <p>All payments for orders are processed through the Pi Network. By placing an order, you authorize the transaction through the Pi SDK. OmniGo does not store your private wallet keys or secret phrases. We only record transaction details (ID, amount, status) for order fulfillment and support. In addition to the product price, you may be subject to:</p>
-        <p><strong>Escrow System:</strong> To protect both parties, funds are held in escrow by the platform. Payouts to stores are released only after the order is marked as delivered and the dispute window has closed without active issues.</p>
-        <p><strong>Payouts & Refunds:</strong> To receive payouts (for store owners) or refunds (for customers), you must provide a valid Pi Network Public Wallet Address. We are not responsible for funds lost due to incorrect wallet addresses provided by you.</p>
+        <h3>4.2 App-to-User (A2U) Transfers</h3>
+        <p>A2U transfers are used for two distinct operations: (1) releasing store earnings after delivery, and (2) issuing refunds to customers upon cancellation or dispute acceptance. Transfer states are handled as follows:</p>
         <ul>
-          <li><strong>Delivery Fee:</strong> Determined independently by the stores and displayed upon request.</li>
-          <li><strong>Taxes:</strong> You are responsible for any applicable taxes associated with your transactions.</li>
-          <li><strong>Refunds & Disputes:</strong> You may report issues with an order within 48 hours of delivery. Refunds are subject to review of the claim and evidence. While OmniGo facilitates this process, final resolution may depend on the store's policy and the validity of the report.</li>
+          <li><strong>Pending / Processing:</strong> A transfer currently being signed or awaiting confirmation on Pi Horizon; duplicate transfers for the same order are blocked while in progress.</li>
+          <li><strong>Failed:</strong> If a store payout fails technically, an alert appears in the store owner's <strong>Payouts</strong> tab allowing the owner to retry the payout (<code>retryFailedPayout</code>).</li>
+          <li><strong>On-Chain Success with Delayed Sync:</strong> If a blockchain transaction (<code>txid</code>) succeeds before the app updates, webhook verification and incomplete-payment recovery synchronize the status without issuing a duplicate transfer.</li>
+          <li><strong>Unresolvable Automatic Refund:</strong> If an automated refund cannot complete (e.g., missing valid Pi UID), the failure reason is recorded for manual follow-up via support or the official email.</li>
         </ul>
 
-        <h2 id="user-conduct">5. User Conduct</h2>
+        <h3>4.3 Disputes &amp; 48-Hour Window</h3>
+        <ul>
+          <li><strong>Window Start:</strong> The 48-hour dispute window starts when the order is marked <code>delivered</code> and applies before payout release.</li>
+          <li><strong>Escrow Hold:</strong> Opening a dispute with description and evidence cancels the scheduled auto-release and holds funds in the App Wallet until resolved.</li>
+          <li><strong>Current Final Decision Authority:</strong> Because the platform does not yet operate a dedicated customer support team, physical office, or automated arbitration tool, the final in-app decision on a dispute currently rests with the <strong>store owner</strong> (who must provide a clear written reason of at least 15 characters to dismiss a dispute, or accept it to trigger a refund).</li>
+          <li><strong>Mandatory Consumer Rights &amp; Escalation:</strong> The 48-hour window does not waive any mandatory statutory rights granted to consumers under applicable local law (such as for non-delivered, damaged, or non-conforming goods). Suspected fraud or store misconduct may be reported via in-app support tickets or <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> for supervisory review by the platform operator.</li>
+        </ul>
+
+        <h2 id="en-user-conduct">5. User Conduct &amp; Anti-Fraud</h2>
         <p>You agree not to use the Service to:</p>
         <ul>
-          <li>Violate any laws or regulations.</li>
-          <li>Post false, inaccurate, or misleading information (including in reviews).</li>
-          <li>Engage in fraudulent activities.</li>
-          <li>Interfere with the operation of the Service or any user's enjoyment of it, including impersonating any person or entity.</li>
-          <li>Collect or store personal information about other users.</li>
-          <li>Use any automated software or means to extract data or monitor the Service.</li>
-          <li>Interfere with or disrupt the security of the Service.</li>
+          <li>Violate any applicable laws or regulations, or list prohibited items.</li>
+          <li>Manipulate ratings or post fake, false, or misleading reviews.</li>
+          <li>Engage in fraud, submit fabricated dispute evidence, or tamper with order pricing.</li>
+          <li>Impersonate any person or store, interfere with platform security, or scrape data via automated tools.</li>
         </ul>
 
-        <h2 id="store-owners">6. Store Owner Responsibilities</h2>
-        <p>By creating a store on OmniGo, you warrant and agree to the following:</p>
+        <h2 id="en-store-owners">6. Store Owner Responsibilities</h2>
         <ul>
-          <li><strong>Legal Compliance:</strong> You are responsible for complying with all local laws and regulations related to your business, including sales licenses, food safety (if a restaurant), health regulations, and consumer protection laws.</li>
-          <li><strong>Listing Accuracy:</strong> Provide accurate and substantive descriptions of products, including prices and images that reflect the actual product. Any misrepresentation may result in the cancellation of your store.</li>
-          <li><strong>Order Fulfillment:</strong> You are legally obligated to complete any order accepted through our platform, unless there is a clear error in pricing or product description.</li>
-          <li><strong>Customer Service and Refunds:</strong> You are primarily responsible for resolving customer complaints. You agree to participate in the platform's dispute resolution process and accept that refunds may be processed from escrowed funds if a dispute is resolved in the customer's favor.</li>
-          <li><strong>Escrow & Payouts:</strong> You acknowledge that funds from your sales are held in escrow by OmniGo and are released to your provided wallet address only after the order is confirmed delivered and the dispute period (48 hours) has expired without active claims. You agree to the automatic deduction of the platform commission from each payout.</li>
-          <li><strong>Taxes:</strong> You are solely responsible for calculating and remitting any taxes related to your sales.</li>
+          <li><strong>Legal Compliance:</strong> Comply with all local business, licensing, food safety, consumer protection, and tax laws.</li>
+          <li><strong>Listing Accuracy:</strong> Maintain accurate product descriptions, pricing, photos, and stock availability.</li>
+          <li><strong>Order Fulfillment &amp; Refunds:</strong> Fulfill accepted orders or cancel and issue a full refund prior to delivery if unable to fulfill.</li>
+          <li><strong>Escrow &amp; Commission:</strong> Acknowledge that sales funds are held in the App Wallet until the 48-hour post-delivery window closes without an active dispute, subject to automatic deduction of the platform commission (7% for restaurants &amp; cafés, 5% for other stores) strictly from the order amount excluding delivery fees.</li>
+          <li><strong>Per-Kilometer Delivery Pricing:</strong> Each store sets its own delivery price per kilometer (Pi) in its Drivers tab (entering <code>0</code> provides free delivery). If a store does not set a custom price, OmniGo's default platform rate applies automatically.</li>
         </ul>
 
-        <h2 id="termination">7. Termination</h2>
-        <p>You may terminate your use of the Service at any time by deactivating your account. We may suspend or terminate your access to the Service immediately, without prior notice or liability, if we determine, in our sole discretion, that you have violated these Terms. Upon termination, your right to use the Service will immediately cease.</p>
-
-        <h2 id="disclaimers">8. Disclaimers</h2>
-        <p>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. OmniGo MAKES NO WARRANTIES, EXPRESS OR IMPLIED, REGARDING THE OPERATION OF THE SERVICE OR THE INFORMATION, CONTENT, OR MATERIALS INCLUDED THEREIN. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE. ANY CONTENT OR DATA OBTAINED THROUGH THE USE OF THE SERVICE IS DONE AT YOUR OWN RISK AND YOU WILL BE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR PROPERTY OR LOSS OF DATA.</p>
-
-        <h2 id="limitation">9. Limitation of Liability</h2>
-        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL OmniGo, NOR ITS DIRECTORS, EMPLOYEES, OR AGENTS, BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION, LOSS OF PROFITS, DATA, OR OTHER INTANGIBLE LOSSES, RESULTING FROM (I) YOUR ACCESS TO OR USE OF OR INABILITY TO ACCESS OR USE THE SERVICE; (II) ANY CONDUCT OR CONTENT OF ANY THIRD PARTY ON THE SERVICE, INCLUDING STORES; (III) ANY BUGS, VIRUSES, OR ERRORS IN THE UNDERLYING SOFTWARE (INCLUDING THE PI SDK). OUR TOTAL LIABILITY TO YOU FOR ANY CLAIM SHALL NOT EXCEED THE AMOUNT OF SERVICE FEES YOU PAID TO US, IF ANY, DURING THE TWELVE (12) MONTHS PRECEDING THE CLAIM.</p>
-
-        <h2 id="changes">10. Changes to Terms</h2>
-        <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms on this page. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms.</p>
-
-        <h2 id="intellectual-property">11. Intellectual Property</h2>
-        <p>The OmniGo name, logo, and all related intellectual property rights in the Service, its design, and its content (excluding user-generated content and store content) are our exclusive property or that of our licensors. You may not copy, modify, distribute, or create derivative works from any of them without our express prior consent. By posting content (e.g., reviews, store information), you grant us a perpetual, worldwide, fully paid-up right and license to use, copy, modify, and distribute such content in connection with the Service.</p>
-
-        <h2 id="governing-law">12. Governing Law & Dispute Resolution</h2>
-        <p>The interpretation and governance of these Terms shall be subject to the laws of [Your Country/State]. Any dispute arising from these Terms shall first be attempted to be resolved through friendly negotiation. If that fails, you agree that the dispute shall be finally settled through binding arbitration [or in the courts of [Your City, Country]].</p>
-
-        <h2 id="general-provisions">13. General Provisions</h2>
+        <h3 id="en-delivery-drivers">6.1 Delivery Drivers &amp; Store Responsibility</h3>
+        <p>OmniGo operates strictly as an intermediary technical platform. Drivers apply directly to stores that enable driver recruitment, and the store owner alone approves, manages, deactivates, or terminates them within the system:</p>
         <ul>
-          <li>If any provision of these Terms is found to be unenforceable, that provision will be severed or interpreted to reflect the original intention, and the remaining provisions will remain in full force and effect.</li>
-          <li>Our failure to enforce any right or provision in these Terms does not waive that right or provision.</li>
+          <li><strong>Independent Relationship:</strong> Delivery drivers providing delivery services work on behalf of or under the direct engagement of the respective store, and are not employees, agents, or representatives of OmniGo merely by using the application.</li>
+          <li><strong>Selection, Hiring &amp; Eligibility:</strong> The store bears full responsibility for selecting, hiring, or contracting delivery drivers—whether directly or through a third party, part-time or full-time—and for verifying their eligibility and compliance with applicable legal requirements to perform delivery services.</li>
+          <li><strong>Management, Compensation &amp; Termination:</strong> The store is solely responsible for managing and supervising its drivers, monitoring their performance, setting their compensation and working terms, training them, and making decisions to approve, suspend, deactivate, fire, or terminate their engagement in accordance with applicable law.</li>
+          <li><strong>Legal Liability for Drivers:</strong> The store bears the legal responsibilities and obligations arising from its relationship with its drivers, including liability for their acts or omissions during delivery operations, to the extent provided by applicable law.</li>
+          <li><strong>OmniGo's Strictly Technical Role:</strong> OmniGo does not hire, assign across stores, terminate, set wages for, or manage the employment relationships of delivery drivers on behalf of stores. OmniGo's role is limited to providing technical tools that allow stores to receive driver applications, organize delivery orders, track delivery status, and communicate regarding orders.</li>
+          <li><strong>Preservation of Mandatory Rights:</strong> Nothing above limits any legal liability of OmniGo arising from its own acts, omissions, or breach of its legal or contractual obligations in operating the platform and protecting data, nor does it waive any mandatory statutory rights of customers, delivery drivers, or any other party.</li>
         </ul>
 
-        <h2 id="pi-network-relation">14. Relationship with Pi Network</h2>
-        <p>OmniGo is an independent application built on the Pi Network platform. We are not operated by, nor are we partners with, the Pi Core Team. Your use of Pi-related features is also subject to the Pi Network's master Terms of Service and Privacy Policy. We are not responsible for the operation, security, or any issues arising from the Pi Network or Pi Wallet itself.</p>
+        <h3 id="en-platform-commission">6.2 Platform Commission &amp; Service Fees</h3>
+        <ul>
+          <li><strong>Commission Rate &amp; Scope:</strong> OmniGo is entitled to a platform commission of <strong>7% for restaurants &amp; cafés</strong> and <strong>5% for all other stores</strong> on the value of products sold through the platform, calculated strictly on the order/product amount excluding delivery fees.</li>
+          <li><strong>Deduction &amp; App Wallet Settlement:</strong> The store agrees that the platform commission is deducted directly from the Pi funds held inside the <strong>App Wallet</strong> prior to transferring the store's net earnings via App-to-User (<strong>A2U</strong>) payout, in accordance with the platform's escrow and settlement workflow.</li>
+          <li><strong>Transparency &amp; Records:</strong> Order amounts, deducted commissions, and net payouts owed to the store are displayed in the Store Dashboard or payout/transaction history.</li>
+          <li><strong>Third-Party Fees:</strong> The platform commission does not include payment provider fees, blockchain network fees, or other third-party charges, if any, which must be disclosed to the store before application.</li>
+          <li><strong>Future Rate Changes:</strong> OmniGo reserves the right to modify commission rates in the future upon prior notice to stores; new rates will not apply retroactively to prior orders.</li>
+        </ul>
+
+        <h2 id="en-termination">7. Termination &amp; Account Suspension</h2>
+        <p>You may stop using the Service at any time and request account deletion via our official email. OmniGo may suspend or terminate any user or store account immediately in cases of fraud, review manipulation, repeated verified complaints, or Terms violations. Affected users may appeal a suspension within 14 days by contacting <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>.</p>
+
+        <h2 id="en-disclaimers">8. Disclaimers</h2>
+        <p>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. OmniGo DOES NOT WARRANT UNINTERRUPTED OR ERROR-FREE OPERATION, NOR DOES IT GUARANTEE THE QUALITY OR SAFETY OF PRODUCTS OFFERED BY INDEPENDENT STORES, WHILE COMMITTING TO REASONABLE EFFORTS TO ADDRESS TECHNICAL ISSUES WITHIN ITS CONTROL.</p>
+
+        <h2 id="en-limitation">9. Limitation of Liability</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OmniGo AND ITS OPERATOR SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM USE OF THE SERVICE OR THIRD-PARTY CONDUCT (INCLUDING STORES OR THE PI NETWORK). BECAUSE CUSTOMERS MAY NOT PAY DIRECT SERVICE FEES TO THE PLATFORM, OmniGo'S TOTAL AGGREGATE LIABILITY FOR ANY CLAIM SHALL NOT EXCEED THE <strong>GREATER OF: THE TOTAL PLATFORM COMMISSIONS ATTRIBUTABLE TO YOUR TRANSACTIONS IN THE PRECEDING TWELVE (12) MONTHS, OR 10 PI</strong>.</p>
+        <p><strong>Mandatory Carve-Outs:</strong> Nothing in these Terms excludes or limits liability for fraud, willful misconduct, gross negligence, or any mandatory consumer protection rights or liabilities that cannot be excluded under applicable law.</p>
+
+        <h2 id="en-changes">10. Changes to Terms</h2>
+        <p>We may update these Terms from time to time by posting the revised version on this page and updating the "Last updated" date. Continued use of the Service after revisions take effect constitutes acceptance of the updated Terms.</p>
+
+        <h2 id="en-intellectual-property">11. Intellectual Property &amp; User Content</h2>
+        <ul>
+          <li><strong>OmniGo Ownership:</strong> The OmniGo name, logo, design, and software are the exclusive property of the project operator.</li>
+          <li><strong>Store &amp; User Ownership:</strong> Store owners retain ownership of their product photos and branding, and customers retain ownership of their reviews and uploaded images.</li>
+          <li><strong>Limited License to Platform:</strong> By posting content, you grant OmniGo a <strong>non-exclusive, royalty-free, worldwide license (sublicensable to hosting providers solely as necessary for technical operation)</strong> to display, host, and promote the content in connection with operating and improving the Service. This license terminates when you delete the content or your account, except to the extent retention is required for transaction records, legal compliance, or temporary backup cycles.</li>
+        </ul>
+
+        <h2 id="en-governing-law">12. Governing Law &amp; Dispute Resolution</h2>
+        <p>These Terms are governed in principle by the laws of the <strong>Arab Republic of Egypt</strong>, as the country from which the project is managed and operated, subject to mandatory applicable laws and consumer protection rights that cannot be excluded under the laws of the user's country. Any dispute shall first be addressed amicably via <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>, and if unresolved, submitted to the competent courts in accordance with applicable mandatory rules.</p>
+
+        <h2 id="en-general-provisions">13. General Provisions</h2>
+        <ul>
+          <li>If any provision of these Terms is found unenforceable, the remaining provisions remain in full force and effect.</li>
+          <li>Failure to enforce any right does not constitute a waiver of that right.</li>
+        </ul>
+
+        <h2 id="en-pi-network-relation">14. Relationship with Pi Network</h2>
+        <p>OmniGo is an independent application built on the Pi Network ecosystem and is not operated by or partnered with the Pi Core Team. Your use of Pi features is also subject to Pi Network's terms and policies, and OmniGo is not responsible for the operation or security of the Pi Network or Pi Wallet itself.</p>
       </div>
     </div>
   </div>
+
   <script>
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        if (targetId) {
-          const targetElement = document.querySelector(targetId);
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
+    (function () {
+      const arEl = document.getElementById('content-ar');
+      const enEl = document.getElementById('content-en');
+      const toggleBtn = document.getElementById('langToggleBtn');
+
+      function setLanguage(lang) {
+        const isAr = lang === 'ar';
+        arEl.classList.toggle('hidden', !isAr);
+        enEl.classList.toggle('hidden', isAr);
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.title = isAr ? 'شروط الخدمة - OmniGo' : 'Terms of Service - OmniGo';
+        toggleBtn.textContent = isAr ? 'English' : 'العربية';
+        try { localStorage.setItem('omnigo_legal_lang', lang); } catch (e) {}
+      }
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('omnigo_legal_lang') || 'en'; } catch (e) {}
+      setLanguage(urlLang === 'ar' || urlLang === 'en' ? urlLang : savedLang);
+
+      toggleBtn.addEventListener('click', function () {
+        const currentIsAr = !arEl.classList.contains('hidden');
+        setLanguage(currentIsAr ? 'en' : 'ar');
       });
-    });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
