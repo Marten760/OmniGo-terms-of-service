@@ -177,7 +177,7 @@
     <!-- ARABIC SECTION -->
     <div id="content-ar" class="content-wrapper hidden" dir="rtl">
       <h1>شروط الخدمة</h1>
-      <p class="last-updated">آخر تحديث: 22 ديسمبر 2026</p>
+      <p class="last-updated">آخر تحديث: 25 ديسمبر 2026</p>
 
       <div class="info-box">
         <p><strong>الجهة المشغّلة:</strong> OmniGo مشروع رقمي مستقل يُدار عن بُعد بواسطة مطور مستقل (<strong>مارتن ميستري / Marten Mestre</strong>) من جمهورية مصر العربية، ولا يمثل شركة أو مؤسسة مسجلة قانونياً في الوقت الحالي، ولا يمتلك مقراً تجارياً مستقلاً.</p>
@@ -235,7 +235,7 @@
         <h3>4.1 آلية الضمان في محفظة التطبيق (Escrow)</h3>
         <ul>
           <li><strong>السيطرة الفعلية على الأموال:</strong> عند إتمام الدفع من المستخدم إلى التطبيق (U2A)، تُحتجز الأموال مؤقتاً في <strong>محفظة التطبيق (App Wallet)</strong> التي تديرها OmniGo تقنياً عبر واجهة Pi Platform API وPi Horizon، وليس عبر حساب بنكي مستقل أو عقد ذكي خارجي.</li>
-          <li><strong>الإفراج التلقائي بعد التوصيل:</strong> تُجدول مستحقات المتجر (بعد خصم عمولة المنصة البالغة افتراضياً <strong>7% للمطاعم والكافيهات</strong> و<strong>5% لباقي المتاجر</strong>، وتُخصم <strong>فقط من قيمة الطلب دون رسوم التوصيل</strong>) للصرف التلقائي بعد مرور <strong>48 ساعة</strong> من تحديد حالة الطلب كـ "تم التوصيل" (<code>delivered</code>).</li>
+          <li><strong>الإفراج التلقائي بعد التوصيل:</strong> تُجدول مستحقات المتجر (بعد خصم عمولة المنصة البالغة افتراضياً <strong>7% للمطاعم والكافيهات</strong> و<strong>5% لباقي المتاجر</strong>، وتُخصم <strong>فقط من قيمة الطلب دون رسوم التوصيل</strong>) للصرف التلقائي بعد مرور <strong>48 ساعة</strong> من تحديد حالة الطلب كـ "تم التوصيل".</li>
           <li><strong>تأكيد الاستلام المبكر:</strong> إذا لم يؤكد العميل الاستلام يدوياً خلال 48 ساعة ولم يفتح نزاعاً، تُصرف المستحقات تلقائياً للمتجر. كما يمكن للعميل تأكيد الاستلام فورياً لإطلاق المستحقات مباشرة.</li>
           <li><strong>الإلغاء والاسترداد قبل التوصيل:</strong> إذا تعذر تنفيذ الطلب (مثل نفاد الكمية أو اتفاق العميل والمتجر على الإلغاء)، يمكن لمالك المتجر إلغاء الطلب قبل التوصيل من قسم الطلبات، مما يُطلق عملية استرداد تلقائية للمبلغ إلى العميل.</li>
           <li><strong>حالات التعطل أو الإغلاق:</strong> في حال توقف المنصة أو تعطل خدمات Pi Network مؤقتاً، تبذل OmniGo قصارى جهدها لتسوية المبالغ المحتجزة وإرجاعها أو صرفها لأصحابها وفق سجلات المعاملات المتاحة وبقدر ما تسمح به شبكة Pi.</li>
@@ -245,17 +245,18 @@
         <p>تُستخدم معاملات A2U في حالتين منفصلتين: (1) صرف مستحقات المتجر بعد التوصيل، و(2) إرجاع المبالغ المستردة للعملاء عند الإلغاء أو قبول النزاع. وتُدار حالات هذه المعاملات كالتالي:</p>
         <ul>
           <li><strong>المعاملة المعلقة (Pending / Processing):</strong> معاملة قيد الإنشاء أو بانتظار التأكيد على شبكة Pi Horizon؛ لا يُسمح بتكرارها لنفس الطلب أثناء معالجتها.</li>
-          <li><strong>المعاملة الفاشلة (Failed):</strong> إذا تعذر صرف مستحقات المتجر تقنياً، يظهر تنبيه لمالك المتجر في تبويب <strong>المدفوعات (Payouts)</strong> بلوحة تحكم المتجر لإعادة محاولة صرف مستحقاته (<code>retryFailedPayout</code>).</li>
-          <li><strong>نجاح المعاملة تقنياً مع تأخر التحديث:</strong> إذا أُرسلت المعاملة على البلوكتشين (<code>txid</code>) قبل تحديث حالة التطبيق، تقوم آلية التحقق والـ Webhook بمطابقة المعرف وإكمال الحالة دون إرسال دفعة مكررة.</li>
+          <li><strong>المعاملة الفاشلة:</strong> إذا تعذر صرف مستحقات المتجر تقنياً، يظهر تنبيه لمالك المتجر في تبويب <strong>المدفوعات</strong> بلوحة تحكم المتجر لإعادة محاولة صرف مستحقاته.</li>
+          <li><strong>نجاح المعاملة تقنياً مع تأخر التحديث:</strong> إذا أُرسلت المعاملة على الشبكة قبل تحديث حالة التطبيق، تقوم آلية التحقق بمطابقة المعاملة وإكمال الحالة تلقائياً دون إرسال دفعة مكررة.</li>
           <li><strong>تعذر الرد التلقائي للعميل:</strong> إذا تعذر إتمام الاسترداد التلقائي (مثلاً لعدم ارتباط معرّف Pi صالح)، يُسجل سبب الفشل للمتابعة والمعالجة اليدوية عبر التواصل مع الدعم أو البريد الرسمي.</li>
         </ul>
 
         <h3>4.3 النزاعات ومهلة الـ 48 ساعة</h3>
         <ul>
-          <li><strong>بدء المهلة:</strong> تبدأ مهلة الـ 48 ساعة من لحظة تسجيل حالة الطلب كـ "تم التوصيل" (<code>delivered</code>) وقبل صرف المستحقات للمتجر.</li>
+          <li><strong>بدء المهلة:</strong> تبدأ مهلة الـ 48 ساعة من لحظة تسجيل حالة الطلب كـ "تم التوصيل" وقبل صرف المستحقات للمتجر.</li>
           <li><strong>تجميد المستحقات:</strong> عند فتح نزاع وإرفاق الوصف والأدلة، يُلغى الصرف المجدول تلقائياً وتبقى الأموال محتجزة في محفظة التطبيق لحين البت في البلاغ.</li>
-          <li><strong>صلاحية القرار النهائي عبر لجنة المراجعين الثلاثية:</strong> لا يستطيع مالك المتجر رفض البلاغ أو تحرير أموال الضمان (Escrow) لنفسه بشكل منفرد. عند فتح نزاع، يجوز لصاحب المتجر <strong>قبول البلاغ ورد المبلغ للعميل</strong>، أو <strong>تقديم رد دفاعي مكتوب لا يقل عن 15 حرفاً</strong>، وتُحال القضية تلقائياً إلى <strong>ثلاثة مراجعين مستقلين بالضبط</strong> ويصدر القرار بالأغلبية (<strong>صوتان من أصل ثلاثة</strong>). ويملك المدير الرئيسي صلاحية تدخل استثنائية موثقة بالسبب والأدلة مع الاحتفاظ بقرار الأغلبية الأصلي وسجل التدقيق.</li>
-          <li><strong>حقوق المستهلك والشكاوى:</strong> لا تلغي مهلة الـ 48 ساعة أي حقوق إلزامية يمنحها القانون المحلي للمستهلك في بلده، خاصة في حالات المنتجات غير المستلمة أو التالفة أو المخالفة. وفي حال الاشتباه بالاحتيال أو تعنت المتجر، يمكن للطرفين رفع شكوى موثقة عبر تذاكر الدعم أو عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> للمراجعة الإشرافية من مشغّل المنصة.</li>
+          <li><strong>صلاحية القرار النهائي عبر لجنة المراجعين الثلاثية:</strong> لا يستطيع مالك المتجر رفض البلاغ أو تحرير أموال الضمان لنفسه بشكل منفرد. عند فتح نزاع، يجوز لصاحب المتجر <strong>قبول البلاغ ورد المبلغ للعميل</strong>، أو <strong>تقديم رد دفاعي مكتوب لا يقل عن 15 حرفاً</strong>، وتُحال القضية تلقائياً إلى <strong>ثلاثة مراجعين مستقلين بالضبط</strong> ويصدر القرار بالأغلبية (<strong>صوتان من أصل ثلاثة</strong>). ويملك المدير الرئيسي صلاحية تدخل استثنائية موثقة بالسبب والأدلة مع الاحتفاظ بقرار الأغلبية الأصلي وسجل التدقيق.</li>
+          <li><strong>التوجيه اللغوي والتحويل بين الأقسام:</strong> تُوجَّه النزاعات والبلاغات قدر الإمكان إلى مراجعين يجيدون لغة المستخدم، ويجوز للفريق المختص تحويل الشكوى داخلياً بين الأقسام (مثل البحث والإحصائيات أو مركز القضايا أو الإدارة) مع إرفاق ملاحظة موثقة لاستكمال الفحص والتحكيم.</li>
+          <li><strong>حقوق المستهلك والشكاوى العامة:</strong> لا تلغي مهلة الـ 48 ساعة أي حقوق إلزامية يمنحها القانون المحلي للمستهلك في بلده، خاصة في حالات المنتجات غير المستلمة أو التالفة أو المخالفة. أما الشكاوى العامة ضد المتاجر أو السائقين أو بلاغات الاحتيال ومخالفة الشروط فتُقدَّم عبر قسم <strong>الشكاوى والبلاغات</strong> في صفحة الحساب وتُعالج منفصلةً عن مهلة ضمان الـ 48 ساعة، أو عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>.</li>
         </ul>
 
         <h2 id="ar-user-conduct">5. سلوك المستخدم ومكافحة الاحتيال</h2>
@@ -296,8 +297,20 @@
           <li><strong>تعديل النسبة مستقبلاً:</strong> تحتفظ OmniGo بحق تعديل نسبة العمولة مستقبلاً بعد إخطار المتاجر مسبقاً، ولا تسري النسبة الجديدة بأثر رجعي على الطلبات السابقة.</li>
         </ul>
 
-        <h2 id="ar-termination">7. إنهاء الخدمة وإيقاف الحسابات</h2>
-        <p>يمكنك التوقف عن استخدام الخدمة في أي وقت وطلب حذف حسابك عبر البريد الرسمي. يحق لـ OmniGo تعليق أو إنهاء حساب أي مستخدم أو متجر فوراً عند ثبوت الاحتيال، أو التلاعب بالتقييمات، أو تكرار البلاغات الموثقة، أو مخالفة هذه الشروط. ويمكن لأي متضرر تقديم طلب استئناف ومراجعة لقرار الإيقاف عبر <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> خلال 14 يوماً من الإشعار.</p>
+        <h2 id="ar-termination">7. إنهاء الخدمة وحذف الحسابات والمتاجر والإجراءات الإدارية</h2>
+        <p>يمكنك التوقف عن استخدام الخدمة في أي وقت وطلب حذف حسابك أو متجرك مباشرةً من داخل التطبيق أو عبر البريد الرسمي. تطبق OmniGo إجراءات إدارية متدرجة وموثقة (تحذير، تقييد وظيفة، تجميد مؤقت، تعليق للمراجعة، أو حظر دائم) عند ثبوت الاحتيال أو التلاعب بالتقييمات (بما يشمل منع تقييم صاحب المتجر لمتجره) أو مخالفة الشروط، دون مصادرة المستحقات السليمة غير المتنازع عليها. يتطلب كل قرار تجميد أو حظر <strong>كتابة سبب إلزامي</strong> وتحديد <strong>مدة واضحة (24 ساعة، عدد أيام أو شهور، أو دائم)</strong> مع وصول <strong>إشعار توضيحي</strong> لصاحب الحساب، وتُرفع القيود المؤقتة تلقائياً عند انتهاء مدتها. كما يحق لأي طرف متأثر تقديم <strong>استئناف</strong> مع أدلة إضافية.</p>
+        <h3>7.1 طلب حذف المتجر وحذف حساب العميل ومهلة المراجعة</h3>
+        <ul>
+          <li><strong>طلب حذف المتجر أو الحساب:</strong> الضغط على «طلب حذف المتجر» أو «حذف حسابي» يعطّل المتجر أو يضع الحساب قيد المراجعة فوراً، ويتطلب اختيار سبب وتقديم توضيح مكتوب (20 حرفاً على الأقل) وإقراراً بالسياسة، ثم يُحال الطلب للمراجعة الإدارية.</li>
+          <li><strong>شروط الموافقة:</strong> لا تتم الموافقة على الحذف ما دام هناك طلبات نشطة، أو طلبات ضمن فترة ضمان الـ 48 ساعة، أو نزاعات مفتوحة، أو تحويلات معلقة، أو اشتباه في عمليات احتيال أو نصب.</li>
+          <li><strong>الحذف النهائي والأرشفة القانونية:</strong> بعد الموافقة وانتهاء مهلة الاحتفاظ التي تحددها الإدارة (تلقائياً أو يدوياً)، تُحذف الصور والمنتجات والعروض والسلات والمفضلات (والبيانات الشخصية للعميل عند خلوه من أي احتيال أو نصب) نهائياً، مع الاحتفاظ مؤقتاً بالحد الأدنى المطلوب قانونياً لسجلات الطلبات والمدفوعات والنزاعات والتدقيق.</li>
+          <li><strong>التجميد الأمني:</strong> يختلف طلب الحذف الطوعي عن التجميد أو الحظر الإداري الذي يُفرض عند وجود اشتباه أمني أو مالي.</li>
+        </ul>
+        <h3>7.2 الإحالة إلى شروط بوابة المراجعين (OmniGO Trust)</h3>
+        <ul>
+          <li>تخضع صلاحيات المراجعين والمدققين والمحققين وموظفي الدعم وقواعد التصويت والسرية والمكافآت والدفعات الشهرية لوثيقة شروط خدمة وسياسة خصوصية داخلية صارمة ومستقلة داخل بوابة <strong>OmniGO Trust</strong>. لا تمنح هذه الشروط العامة أي صلاحيات إدارية أو مراجعية لأي مستخدم قبل الاعتماد الرسمي.</li>
+          <li><strong>شارة موثوقية المتاجر:</strong> إن منح أي متجر شارة «موثوق» يعكس خلو سجله المراجع في وقت الفحص فقط، ولا يُعدّ ضماناً مطلقاً أو كفالة قانونية لجودة المنتجات، وتحتفظ المنصة بحق سحبها فوراً عند ظهور مخالفات.</li>
+        </ul>
 
         <h2 id="ar-disclaimers">8. إخلاء المسؤولية</h2>
         <p>تُقدَّم الخدمة "كما هي" و"حسب توفرها". لا تقدم OmniGo ضمانات بأن تكون الخدمة خالية من الانقطاع أو الأخطاء التقنية، ولا تضمن جودة أو سلامة المنتجات المعروضة من المتاجر المستقلة، مع التزامها ببذل العناية المعقولة لمعالجة الأعطال التقنية التي تقع ضمن سيطرتها.</p>
@@ -333,11 +346,11 @@
     <!-- ENGLISH SECTION -->
     <div id="content-en" class="content-wrapper" dir="ltr">
       <h1>Terms of Service</h1>
-      <p class="last-updated">Last updated: December 22, 2026</p>
+      <p class="last-updated">Last updated: December 25, 2026</p>
 
       <div class="info-box">
         <p><strong>Operator Identity:</strong> OmniGo is an independent digital project developed and operated remotely by an independent developer (<strong>Marten Mestre</strong>) from the Arab Republic of Egypt. It is not currently a legally registered company or corporate entity and has no separate physical commercial headquarters.</p>
-        <p><strong>Official Legal &amp; Support Contact:</strong> <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a></p>
+        <p><strong>Official Legal & Support Contact:</strong> <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a></p>
       </div>
 
       <div class="toc">
@@ -345,18 +358,18 @@
         <ul class="toc-list">
           <li><a href="#en-acceptance">1. Acceptance of Terms</a></li>
           <li><a href="#en-accounts">2. User Accounts</a></li>
-          <li><a href="#en-services">3. Our Services &amp; Party Responsibilities</a></li>
-          <li><a href="#en-payments">4. Payments, Escrow &amp; Disputes</a></li>
-          <li><a href="#en-user-conduct">5. User Conduct &amp; Anti-Fraud</a></li>
+          <li><a href="#en-services">3. Our Services & Party Responsibilities</a></li>
+          <li><a href="#en-payments">4. Payments, Escrow & Disputes</a></li>
+          <li><a href="#en-user-conduct">5. User Conduct & Anti-Fraud</a></li>
           <li><a href="#en-store-owners">6. Store Owner Responsibilities</a></li>
-          <li><a href="#en-delivery-drivers">6.1 Delivery Drivers &amp; Store Responsibility</a></li>
-          <li><a href="#en-platform-commission">6.2 Platform Commission &amp; Service Fees</a></li>
-          <li><a href="#en-termination">7. Termination &amp; Account Suspension</a></li>
+          <li><a href="#en-delivery-drivers">6.1 Delivery Drivers & Store Responsibility</a></li>
+          <li><a href="#en-platform-commission">6.2 Platform Commission & Service Fees</a></li>
+          <li><a href="#en-termination">7. Termination & Account Suspension</a></li>
           <li><a href="#en-disclaimers">8. Disclaimers</a></li>
           <li><a href="#en-limitation">9. Limitation of Liability</a></li>
           <li><a href="#en-changes">10. Changes to Terms</a></li>
-          <li><a href="#en-intellectual-property">11. Intellectual Property &amp; User Content</a></li>
-          <li><a href="#en-governing-law">12. Governing Law &amp; Dispute Resolution</a></li>
+          <li><a href="#en-intellectual-property">11. Intellectual Property & User Content</a></li>
+          <li><a href="#en-governing-law">12. Governing Law & Dispute Resolution</a></li>
           <li><a href="#en-general-provisions">13. General Provisions</a></li>
           <li><a href="#en-pi-network-relation">14. Relationship with Pi Network</a></li>
         </ul>
@@ -373,7 +386,7 @@
           <li><strong>Account Obligations:</strong> You agree to provide accurate and up-to-date information, maintain the confidentiality of your session credentials, and notify us immediately at <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> of any suspected unauthorized use.</li>
         </ul>
 
-        <h2 id="en-services">3. Our Services &amp; Party Responsibilities</h2>
+        <h2 id="en-services">3. Our Services & Party Responsibilities</h2>
         <p>OmniGo provides a technical platform connecting customers with independent stores and delivery drivers to manage orders and payments. The contractual relationship for the sale and delivery of products is formed directly between the customer and the store, with core responsibilities allocated as follows:</p>
         <ul>
           <li><strong>OmniGo (Platform Operator):</strong> Operating the technical infrastructure, managing the order, notification, and chat systems, executing payment, escrow, and payout workflows as described herein, and handling technical or abuse reports.</li>
@@ -385,15 +398,15 @@
           <strong>Important Notice for Customers:</strong> At the current stage of the project, stores are not required to undergo formal commercial registration through the platform. Customers are strongly advised to review <strong>store ratings and past buyer reviews</strong> carefully before placing an order.
         </p>
 
-        <h2 id="en-payments">4. Payments, Escrow &amp; Disputes</h2>
+        <h2 id="en-payments">4. Payments, Escrow & Disputes</h2>
         <p>All payments are processed on the Pi Network via the Pi SDK. OmniGo never collects or stores your private wallet keys or secret phrases; we only process transaction identifiers, amounts, and statuses to fulfill orders.</p>
 
         <h3>4.1 App Wallet Escrow Mechanism</h3>
         <ul>
           <li><strong>Control of Funds:</strong> Upon User-to-App (U2A) payment completion, funds are temporarily held in OmniGo's <strong>App Wallet</strong> managed technically via the Pi Platform API and Pi Horizon, rather than a third-party bank or external smart contract.</li>
-          <li><strong>48-Hour Auto-Release:</strong> Store payouts (net of the platform commission, currently <strong>7% for restaurants &amp; cafés</strong> and <strong>5% for all other stores</strong> by default, deducted <strong>strictly from the order amount excluding delivery fees</strong>) are scheduled for automatic release <strong>48 hours</strong> after an order is marked <code>delivered</code>.</li>
+          <li><strong>48-Hour Auto-Release:</strong> Store payouts (net of the platform commission, currently <strong>7% for restaurants &amp; cafés</strong> and <strong>5% for all other stores</strong> by default, deducted <strong>strictly from the order amount excluding delivery fees</strong>) are scheduled for automatic release <strong>48 hours</strong> after an order is marked delivered.</li>
           <li><strong>Early Confirmation:</strong> If the customer does not manually confirm receipt within 48 hours and no dispute is opened, funds release automatically to the store. Customers may also confirm receipt earlier to release funds immediately.</li>
-          <li><strong>Pre-Delivery Cancellation &amp; Refund:</strong> If an order cannot be fulfilled (e.g., out of stock or mutual cancellation), the store owner can cancel and refund the order prior to delivery from the Orders tab, triggering an automatic A2U refund to the customer.</li>
+          <li><strong>Pre-Delivery Cancellation & Refund:</strong> If an order cannot be fulfilled (e.g., out of stock or mutual cancellation), the store owner can cancel and refund the order prior to delivery from the Orders tab, triggering an automatic A2U refund to the customer.</li>
           <li><strong>Service Interruption or Shutdown:</strong> In the event of platform shutdown or Pi Network service disruption, OmniGo will make reasonable efforts to settle or refund held balances according to available transaction records and Pi Network capabilities.</li>
         </ul>
 
@@ -401,20 +414,21 @@
         <p>A2U transfers are used for two distinct operations: (1) releasing store earnings after delivery, and (2) issuing refunds to customers upon cancellation or dispute acceptance. Transfer states are handled as follows:</p>
         <ul>
           <li><strong>Pending / Processing:</strong> A transfer currently being signed or awaiting confirmation on Pi Horizon; duplicate transfers for the same order are blocked while in progress.</li>
-          <li><strong>Failed:</strong> If a store payout fails technically, an alert appears in the store owner's <strong>Payouts</strong> tab allowing the owner to retry the payout (<code>retryFailedPayout</code>).</li>
-          <li><strong>On-Chain Success with Delayed Sync:</strong> If a blockchain transaction (<code>txid</code>) succeeds before the app updates, webhook verification and incomplete-payment recovery synchronize the status without issuing a duplicate transfer.</li>
+          <li><strong>Failed:</strong> If a store payout fails technically, an alert appears in the store owner's <strong>Payouts</strong> tab allowing the owner to retry the payout.</li>
+          <li><strong>Network Success with Delayed Sync:</strong> If a network transfer succeeds before the app updates, verification reconciles the transfer and completes the status automatically without sending a duplicate payout.</li>
           <li><strong>Unresolvable Automatic Refund:</strong> If an automated refund cannot complete (e.g., missing valid Pi UID), the failure reason is recorded for manual follow-up via support or the official email.</li>
         </ul>
 
-        <h3>4.3 Disputes &amp; 48-Hour Window</h3>
+        <h3>4.3 Disputes & 48-Hour Window</h3>
         <ul>
-          <li><strong>Window Start:</strong> The 48-hour dispute window starts when the order is marked <code>delivered</code> and applies before payout release.</li>
+          <li><strong>Window Start:</strong> The 48-hour dispute window starts when the order is marked delivered and applies before payout release.</li>
           <li><strong>Escrow Hold:</strong> Opening a dispute with description and evidence cancels the scheduled auto-release and holds funds in the App Wallet until resolved.</li>
           <li><strong>Current Final Decision Authority (Independent 3-Reviewer Panel):</strong> Store owners cannot unilaterally dismiss a dispute or release escrow funds to themselves. Upon an open dispute, funds remain frozen; the store owner may either <strong>accept the dispute and refund the customer</strong>, or <strong>submit a written defense response (min 15 characters)</strong>. The case is routed to a panel of <strong>exactly 3 independent reviewers</strong> and decided by majority vote (<strong>2 of 3</strong>). The main administrator retains documented exceptional override authority while preserving the original majority record.</li>
-          <li><strong>Mandatory Consumer Rights &amp; Escalation:</strong> The 48-hour window does not waive any mandatory statutory rights granted to consumers under applicable local law (such as for non-delivered, damaged, or non-conforming goods). Suspected fraud or store misconduct may be reported via in-app support tickets or <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a> for supervisory review by the platform operator.</li>
+          <li><strong>Language Routing &amp; Internal Forwarding:</strong> Disputes and reports are routed, where possible, to reviewers fluent in the user&apos;s language. Authorized staff may forward complaints internally across departments (such as Research &amp; Stats, Case Center, or Administration) with a documented note to complete investigation or arbitration.</li>
+          <li><strong>Mandatory Consumer Rights &amp; General Complaints:</strong> The 48-hour window does not waive any mandatory statutory rights granted to consumers under applicable local law (such as for non-delivered, damaged, or non-conforming goods). General complaints against stores or drivers, fraud reports, and terms violations may be submitted via the Account page <strong>Complaints &amp; Reports</strong> section (handled separately from the 48-hour escrow window) or <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>.</li>
         </ul>
 
-        <h2 id="en-user-conduct">5. User Conduct &amp; Anti-Fraud</h2>
+        <h2 id="en-user-conduct">5. User Conduct & Anti-Fraud</h2>
         <p>You agree not to use the Service to:</p>
         <ul>
           <li>Violate any applicable laws or regulations, or list prohibited items.</li>
@@ -427,33 +441,45 @@
         <ul>
           <li><strong>Legal Compliance:</strong> Comply with all local business, licensing, food safety, consumer protection, and tax laws.</li>
           <li><strong>Listing Accuracy:</strong> Maintain accurate product descriptions, pricing, photos, and stock availability.</li>
-          <li><strong>Order Fulfillment &amp; Refunds:</strong> Fulfill accepted orders or cancel and issue a full refund prior to delivery if unable to fulfill.</li>
+          <li><strong>Order Fulfillment & Refunds:</strong> Fulfill accepted orders or cancel and issue a full refund prior to delivery if unable to fulfill.</li>
           <li><strong>Escrow &amp; Commission:</strong> Acknowledge that sales funds are held in the App Wallet until the 48-hour post-delivery window closes without an active dispute, subject to automatic deduction of the platform commission (7% for restaurants &amp; cafés, 5% for other stores) strictly from the order amount excluding delivery fees.</li>
-          <li><strong>Per-Kilometer Delivery Pricing:</strong> Each store sets its own delivery price per kilometer (Pi) in its Drivers tab (entering <code>0</code> provides free delivery). If a store does not set a custom price, OmniGo's default platform rate applies automatically.</li>
+          <li><strong>Per-Kilometer Delivery Pricing:</strong> Each store sets its own delivery price per kilometer (Pi) in its Drivers tab (entering <code>0</code> provides free delivery). If a store does not set a custom price, OmniGo&apos;s default platform rate applies automatically.</li>
         </ul>
 
-        <h3 id="en-delivery-drivers">6.1 Delivery Drivers &amp; Store Responsibility</h3>
+        <h3 id="en-delivery-drivers">6.1 Delivery Drivers & Store Responsibility</h3>
         <p>OmniGo operates strictly as an intermediary technical platform. Drivers apply directly to stores that enable driver recruitment, and the store owner alone approves, manages, deactivates, or terminates them within the system:</p>
         <ul>
           <li><strong>Independent Relationship:</strong> Delivery drivers providing delivery services work on behalf of or under the direct engagement of the respective store, and are not employees, agents, or representatives of OmniGo merely by using the application.</li>
-          <li><strong>Selection, Hiring &amp; Eligibility:</strong> The store bears full responsibility for selecting, hiring, or contracting delivery drivers—whether directly or through a third party, part-time or full-time—and for verifying their eligibility and compliance with applicable legal requirements to perform delivery services.</li>
-          <li><strong>Management, Compensation &amp; Termination:</strong> The store is solely responsible for managing and supervising its drivers, monitoring their performance, setting their compensation and working terms, training them, and making decisions to approve, suspend, deactivate, fire, or terminate their engagement in accordance with applicable law.</li>
+          <li><strong>Selection, Hiring & Eligibility:</strong> The store bears full responsibility for selecting, hiring, or contracting delivery drivers—whether directly or through a third party, part-time or full-time—and for verifying their eligibility and compliance with applicable legal requirements to perform delivery services.</li>
+          <li><strong>Management, Compensation & Termination:</strong> The store is solely responsible for managing and supervising its drivers, monitoring their performance, setting their compensation and working terms, training them, and making decisions to approve, suspend, deactivate, fire, or terminate their engagement in accordance with applicable law.</li>
           <li><strong>Legal Liability for Drivers:</strong> The store bears the legal responsibilities and obligations arising from its relationship with its drivers, including liability for their acts or omissions during delivery operations, to the extent provided by applicable law.</li>
           <li><strong>OmniGo's Strictly Technical Role:</strong> OmniGo does not hire, assign across stores, terminate, set wages for, or manage the employment relationships of delivery drivers on behalf of stores. OmniGo's role is limited to providing technical tools that allow stores to receive driver applications, organize delivery orders, track delivery status, and communicate regarding orders.</li>
           <li><strong>Preservation of Mandatory Rights:</strong> Nothing above limits any legal liability of OmniGo arising from its own acts, omissions, or breach of its legal or contractual obligations in operating the platform and protecting data, nor does it waive any mandatory statutory rights of customers, delivery drivers, or any other party.</li>
         </ul>
 
-        <h3 id="en-platform-commission">6.2 Platform Commission &amp; Service Fees</h3>
+        <h3 id="en-platform-commission">6.2 Platform Commission & Service Fees</h3>
         <ul>
           <li><strong>Commission Rate &amp; Scope:</strong> OmniGo is entitled to a platform commission of <strong>7% for restaurants &amp; cafés</strong> and <strong>5% for all other stores</strong> on the value of products sold through the platform, calculated strictly on the order/product amount excluding delivery fees.</li>
-          <li><strong>Deduction &amp; App Wallet Settlement:</strong> The store agrees that the platform commission is deducted directly from the Pi funds held inside the <strong>App Wallet</strong> prior to transferring the store's net earnings via App-to-User (<strong>A2U</strong>) payout, in accordance with the platform's escrow and settlement workflow.</li>
+          <li><strong>Deduction &amp; App Wallet Settlement:</strong> The store agrees that the platform commission is deducted directly from the Pi funds held inside the <strong>App Wallet</strong> prior to transferring the store&apos;s net earnings via App-to-User (<strong>A2U</strong>) payout, in accordance with the platform&apos;s escrow and settlement workflow.</li>
           <li><strong>Transparency &amp; Records:</strong> Order amounts, deducted commissions, and net payouts owed to the store are displayed in the Store Dashboard or payout/transaction history.</li>
           <li><strong>Third-Party Fees:</strong> The platform commission does not include payment provider fees, blockchain network fees, or other third-party charges, if any, which must be disclosed to the store before application.</li>
           <li><strong>Future Rate Changes:</strong> OmniGo reserves the right to modify commission rates in the future upon prior notice to stores; new rates will not apply retroactively to prior orders.</li>
         </ul>
 
-        <h2 id="en-termination">7. Termination &amp; Account Suspension</h2>
-        <p>You may stop using the Service at any time and request account deletion via our official email. OmniGo may suspend or terminate any user or store account immediately in cases of fraud, review manipulation, repeated verified complaints, or Terms violations. Affected users may appeal a suspension within 14 days by contacting <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>.</p>
+        <h2 id="en-termination">7. Termination, Account &amp; Store Deletion, and Administrative Actions</h2>
+        <p>You may stop using the Service at any time and request deletion of your account or store directly in the app or via our official email. OmniGo applies documented administrative measures (warning, feature restriction, temporary freeze, suspension for review, or permanent ban) for fraud, review manipulation (including prohibiting store owners from reviewing their own stores), or Terms violations, without forfeiting undisputed legitimate funds. Every freeze or ban requires a <strong>mandatory written reason</strong> and an <strong>explicit duration (24 hours, days, months, or permanent)</strong>, sends an <strong>explanatory notification</strong> to the account owner, and temporary restrictions expire automatically.</p>
+        <h3>7.1 Store &amp; Customer Account Deletion Requests</h3>
+        <ul>
+          <li><strong>Voluntary Deletion Request:</strong> Submitting "Request Store Deletion" or "Delete My Account" disables the store or places the account under review immediately, requiring a selected reason, written explanation (min 20 characters), and policy acknowledgment.</li>
+          <li><strong>Approval Prerequisites:</strong> Deletion cannot be approved while active orders, 48-hour escrow orders, open disputes, pending payouts, or suspected fraud/scams remain.</li>
+          <li><strong>Permanent Purge &amp; Legal Archive:</strong> Following approval and the admin-configured retention period (automatically or manually), images, products, promotions, carts, favorites (and customer personal data once cleared of fraud/scams) are permanently deleted, while the minimum required financial, transaction, dispute, and audit records remain legally archived.</li>
+          <li><strong>Security Restrictions:</strong> Voluntary deletion requests are strictly distinct from administrative security freezes or bans imposed for suspected security or financial violations.</li>
+        </ul>
+        <h3>7.2 Referral to OmniGO Trust Portal Terms</h3>
+        <ul>
+          <li>Permissions, strict confidentiality, voting rules, reward calculations, and monthly payouts for accredited reviewers, auditors, investigators, and support staff are governed exclusively by the standalone <strong>OmniGO Trust Portal</strong> Terms of Service &amp; Privacy Policy.</li>
+          <li><strong>Store Trust Badge:</strong> A "Trusted" store badge reflects a clean reviewed history at the time of inspection only; it is not an absolute guarantee or legal warranty of product quality, and OmniGo reserves the right to revoke it immediately if violations occur.</li>
+        </ul>
 
         <h2 id="en-disclaimers">8. Disclaimers</h2>
         <p>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS. OmniGo DOES NOT WARRANT UNINTERRUPTED OR ERROR-FREE OPERATION, NOR DOES IT GUARANTEE THE QUALITY OR SAFETY OF PRODUCTS OFFERED BY INDEPENDENT STORES, WHILE COMMITTING TO REASONABLE EFFORTS TO ADDRESS TECHNICAL ISSUES WITHIN ITS CONTROL.</p>
@@ -465,14 +491,14 @@
         <h2 id="en-changes">10. Changes to Terms</h2>
         <p>We may update these Terms from time to time by posting the revised version on this page and updating the "Last updated" date. Continued use of the Service after revisions take effect constitutes acceptance of the updated Terms.</p>
 
-        <h2 id="en-intellectual-property">11. Intellectual Property &amp; User Content</h2>
+        <h2 id="en-intellectual-property">11. Intellectual Property & User Content</h2>
         <ul>
           <li><strong>OmniGo Ownership:</strong> The OmniGo name, logo, design, and software are the exclusive property of the project operator.</li>
-          <li><strong>Store &amp; User Ownership:</strong> Store owners retain ownership of their product photos and branding, and customers retain ownership of their reviews and uploaded images.</li>
+          <li><strong>Store & User Ownership:</strong> Store owners retain ownership of their product photos and branding, and customers retain ownership of their reviews and uploaded images.</li>
           <li><strong>Limited License to Platform:</strong> By posting content, you grant OmniGo a <strong>non-exclusive, royalty-free, worldwide license (sublicensable to hosting providers solely as necessary for technical operation)</strong> to display, host, and promote the content in connection with operating and improving the Service. This license terminates when you delete the content or your account, except to the extent retention is required for transaction records, legal compliance, or temporary backup cycles.</li>
         </ul>
 
-        <h2 id="en-governing-law">12. Governing Law &amp; Dispute Resolution</h2>
+        <h2 id="en-governing-law">12. Governing Law & Dispute Resolution</h2>
         <p>These Terms are governed in principle by the laws of the <strong>Arab Republic of Egypt</strong>, as the country from which the project is managed and operated, subject to mandatory applicable laws and consumer protection rights that cannot be excluded under the laws of the user's country. Any dispute shall first be addressed amicably via <a href="mailto:omnigo.platform@gmail.com">omnigo.platform@gmail.com</a>, and if unresolved, submitted to the competent courts in accordance with applicable mandatory rules.</p>
 
         <h2 id="en-general-provisions">13. General Provisions</h2>
